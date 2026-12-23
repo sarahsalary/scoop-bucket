@@ -1,0 +1,25 @@
+{
+    "version":  "0.2.2",
+    "description":  "Lightweight Persian and Gregorian calendar for Windows 11",
+    "homepage":  "https://github.com/sarahsalary/ChronoDual",
+    "license":  "MIT",
+    "architecture":  {
+                         "64bit":  {
+                                       "url":  "https://github.com/sarahsalary/ChronoDual/releases/download/v0.2.2/ChronoDual-Portable.zip",
+                                       "hash":  "cccad165f8771bbf0ad627733c5df3bb0dc81ba3c2b8c3ac8ac5d859f4755df4"
+                                   }
+                     },
+    "bin":  "ChronoDual.exe",
+    "shortcuts":  [
+                      [
+                          "ChronoDual.exe",
+                          "ChronoDual"
+                      ]
+                  ],
+    "notes":  [
+                  "Windows 11 x64 and .NET Framework 4.8 or later required.",
+                  "This package uses the upstream pre-release.",
+                  "Exit ChronoDual before updating or uninstalling.",
+                  "Application data is stored in LOCALAPPDATA\\ChronoDual."
+              ]
+}
