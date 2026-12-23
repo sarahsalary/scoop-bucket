@@ -1,0 +1,61 @@
+name: Test ChronoDual Scoop Package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-scoop:
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Install Scoop
+        shell: pwsh
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP 'install-scoop.ps1'
+          Invoke-WebRequest https://get.scoop.sh -OutFile $installer
+          & $installer -RunAsAdmin
+          $shim = Join-Path $HOME 'scoop\shims'
+          $shim | Out-File $env:GITHUB_PATH -Append -Encoding utf8
+
+      - name: Add ChronoDual bucket
+        shell: pwsh
+        run: |
+          scoop bucket add sarahsalary https://github.com/sarahsalary/scoop-bucket
+          if ($LASTEXITCODE -ne 0) {
+            throw 'Bucket registration failed'
+          }
+
+      - name: Install ChronoDual
+        shell: pwsh
+        run: |
+          scoop install sarahsalary/chronodual
+          if ($LASTEXITCODE -ne 0) {
+            throw 'Installation failed'
+          }
+
+      - name: Verify installed executable
+        shell: pwsh
+        run: |
+          $exe = Join-Path $HOME 'scoop\apps\chronodual\current\ChronoDual.exe'
+          if (!(Test-Path -LiteralPath $exe)) {
+            throw 'ChronoDual executable not found'
+          }
+          Get-Item $exe | Select-Object Name, Length
+          Write-Host 'Executable verification passed'
+
+      - name: Uninstall ChronoDual
+        shell: pwsh
+        run: |
+          scoop uninstall chronodual
+          if ($LASTEXITCODE -ne 0) {
+            throw 'Uninstallation failed'
+          }
+          $exe = Join-Path $HOME 'scoop\apps\chronodual\current\ChronoDual.exe'
+          if (Test-Path -LiteralPath $exe) {
+            throw 'Executable remains after uninstall'
+          }
+          Write-Host 'Uninstallation passed'
