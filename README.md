@@ -16,6 +16,6 @@ A custom Scoop bucket for ChronoDual.
 ChronoDual is free, open-source, and licensed under MIT.
 
 The current package uses the upstream v0.2.2 pre-release.
-Installation through Scoop has not yet been independently tested.
+Installation and removal passed automated testing on a GitHub-hosted Windows runner. See https://github.com/sarahsalary/scoop-bucket/actions
 
 Project: https://github.com/sarahsalary/ChronoDual
